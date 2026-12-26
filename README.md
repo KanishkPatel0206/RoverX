@@ -1,7 +1,3 @@
-
-
-
-
 # 🤖 RoverX
 
 A ROS2 Humble differential drive rover with Gazebo Ignition Fortress simulation, lidar, YOLOv8 object detection, and onboard camera recording.
@@ -24,17 +20,18 @@ https://github.com/user-attachments/assets/af0d8977-cff4-45b4-8468-6b9e8e87ad21
 ```
 my_robot_description/
 ├── launch/
-│   └── simulation.launch.py     # Main simulation launch file
+│   ├── simulation.launch.py     # Main simulation launch file
+│   └── obstacle_avoidance.launch.py  # Drives around obstacles using the lidar
 ├── my_robot_description/
 │   ├── __init__.py
 │   ├── teleop_node.py           # WASD keyboard teleoperation
 │   ├── cam.py                   # Camera recorder (video + snapshots + rosbag)
+│   ├── obstacle_avoidance.py    # Lidar obstacle avoidance
 │   └── yolo.py                  # YOLOv8 object detection node
 ├── urdf/
 │   └── robot.urdf               # Robot model (base, wheels, caster, lidar, camera)
 ├── resource/
 │   └── my_robot_description
-├── test/
 ├── package.xml
 ├── setup.cfg
 └── setup.py
@@ -51,16 +48,6 @@ my_robot_description/
 - **WASD Teleop** — Terminal keyboard control with hold-to-move, release-to-stop
 - **Camera Recorder** — Saves MP4 video, JPEG snapshots every 10s, and a full ROS2 bag
 - **YOLOv8 Detection** — Real-time object detection on `/camera/image_raw`, publishes annotated frames to `/detection/image_raw` and JSON metadata to `/detection/objects`
-
----
-
-## 🖼️ Screenshots
-
-<!-- Add RViz, YOLO, or Gazebo screenshots here -->
-
-| RViz Lidar View | YOLO Detection Output |
-|:---------------:|:---------------------:|
-| ![RViz Lidar]() | ![YOLO Detection]() |
 
 ---
 
@@ -175,12 +162,6 @@ teleop ──► /cmd_vel ──► Gazebo (DiffDrive plugin)
 - **NumPy 2.x**: Must use `numpy<2` — `cv_bridge` ABI incompatibility
 - **opencv-python**: Must use `<4.9` to match NumPy 1.x requirement
 - **gpu_lidar**: CPU `lidar` type is not implemented in Fortress; `gpu_lidar` + `ogre` is the only working combo on WSL2
-
----
-
-## 📄 License
-
-TODO
 
 ---
 
